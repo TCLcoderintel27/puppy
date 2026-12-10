@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hi Puppy! 🐶</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ffb6d9, #b5e8ff, #fff4a8);
+    min-height: 100vh;
+    color: #56346b;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px;
+    background: rgba(255,255,255,0.85);
+    border-radius: 30px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+}
+
+h1 {
+    font-size: 45px;
+    color: #ff4f9a;
+    text-shadow: 2px 3px #ffe06a;
+}
+
+.subtitle {
+    font-size: 20px;
+}
+
+.puppy {
+    font-size: 130px;
+    display: inline-block;
+    animation: bounce 2s infinite;
+    cursor: pointer;
+    user-select: none;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+.message {
+    background: #fff0b8;
+    padding: 15px;
+    border-radius: 20px;
+    font-size: 21px;
+    margin: 20px 0;
+    min-height: 65px;
+}
+
+button {
+    border: none;
+    padding: 15px 22px;
+    margin: 8px;
+    border-radius: 25px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.15);
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.feed { background: #ff914d; }
+.pet { background: #ff5fa2; }
+.play { background: #8a72e8; }
+.sleep { background: #5274d9; }
+.surprise { background: #25b99a; }
+
+.progress {
+    width: 85%;
+    height: 25px;
+    background: #e5dff0;
+    border-radius: 20px;
+    margin: 15px auto;
+    overflow: hidden;
+}
+
+.bar {
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff8a65, #ffdf55);
+    transition: width 0.4s;
+}
+
+.stars {
+    font-size: 30px;
+    margin: 15px;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+@media (max-width: 500px) {
+    .container {
+        margin: 15px;
+        padding: 15px;
+    }
+
+    h1 { font-size: 35px; }
+    .puppy { font-size: 100px; }
+
+    button {
+        font-size: 15px;
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌈 HI PUPPY! 🐶</h1>
+
+    <p class="subtitle">
+        Welcome to my magical puppy world!
+    </p>
+
+    <div class="stars">
+        ⭐ 🌸 🌈 💖 ⭐
+    </div>
+
+    <div class="puppy" id="puppy" onclick="petPuppy()">
+        🐶
+    </div>
+
+    <h2>Meet Coco!</h2>
+
+    <div class="message" id="message" aria-live="polite">
+        Woof Woof! 🐾 Let's be best friends!
+    </div>
+
+    <h3>💖 Coco's Happiness</h3>
+
+    <div class="progress">
+        <div class="bar" id="bar"></div>
+    </div>
+
+    <p id="happiness">50% Happy 😊</p>
+
+    <h2>🎮 Let's Have Fun!</h2>
+
+    <button class="feed" onclick="feedPuppy()">
+        🦴 Feed Me
+    </button>
+
+    <button class="pet" onclick="petPuppy()">
+        ❤️ Pet Me
+    </button>
+
+    <button class="play" onclick="playPuppy()">
+        🎾 Play
+    </button>
+
+    <button class="sleep" onclick="sleepPuppy()">
+        🌙 Sleep
+    </button>
+
+    <button class="surprise" onclick="surprise()">
+        🎁 Surprise
+    </button>
+
+    <div class="stars" id="decoration">
+        🌟 🐾 🌟
+    </div>
+
+    <div class="footer">
+        Made with ❤️ for little puppy lovers!
+    </div>
+
+</div>
+
+<script>
+
+let happiness = 50;
+
+function updateHappiness(amount) {
+    happiness = Math.max(0, Math.min(100, happiness + amount));
+
+    document.getElementById("bar").style.width =
+        happiness + "%";
+
+    document.getElementById("happiness").innerText =
+        happiness + "% Happy 😊";
+}
+
+function speak(text) {
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+
+        let voice = new SpeechSynthesisUtterance(text);
+        voice.pitch = 1.5;
+        voice.rate = 0.9;
+
+        window.speechSynthesis.speak(voice);
+    }
+}
+
+function feedPuppy() {
+    document.getElementById("message").innerText =
+        "Yummy yummy! lest's go puppy! 🦴😋";
+
+    document.getElementById("puppy").innerText = "🐕";
+
+    updateHappiness(15);
+    speak("Yummy yummy! lest's go puppy!");
+}
+
+function petPuppy() {
+    document.getElementById("message").innerText =
+        "Awww! I love you puppy! ❤️🐾";
+
+    document.getElementById("puppy").innerText = "🐶";
+
+    updateHappiness(10);
+    speak("Awww! I love you puppy! ");
+}
+
+function playPuppy() {
+    document.getElementById("message").innerText =
+        "Ok bujji puppy 🎾";
+
+    document.getElementById("puppy").innerText = "🐕";
+
+    updateHappiness(20);
+    speak("Ok bujji puppy");
+}
+
+function sleepPuppy() {
+    document.getElementById("message").innerText =
+        "Good night, my puppy! 😴💤";
+
+    document.getElementById("puppy").innerText = "😴";
+
+    updateHappiness(5);
+    speak("Good night, my puppy!");
+}
+
+function surprise() {
+    let surprises = [
+        "🎉 You are Coco's BEST friend!",
+        "💖 You are Coco's BEST friend!"
+    ];
+
+    let random = Math.floor(Math.random() * surprises.length);
+
+    document.getElementById("message").innerText =
+        surprises[random];
+
+    document.getElementById("decoration").innerText =
+        "🎊 🎉 ✨ 💖 🎊";
+
+    document.getElementById("puppy").innerText = "🐶";
+
+    updateHappiness(10);
+    speak("You are Coco's BEST friend!");
+}
+
+</script>
+
+</body>
+</html>
